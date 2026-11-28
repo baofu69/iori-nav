@@ -298,8 +298,10 @@ export async function onRequest(context) {
   // === 14. Header HTML ===
   const safeSiteName = escapeHTML(siteName);
   const safeSiteDesc = escapeHTML(siteDescription);
-  const horizontalTitleHtml = S.layout_hide_title ? '' : `<h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3 ${titleColorClass}" ${titleStyle}>${safeSiteName}</h1>`;
-  const horizontalSubtitleHtml = S.layout_hide_subtitle ? '' : `<p class="${subTextColorClass} opacity-90 text-sm md:text-base" ${subtitleStyle}>${safeSiteDesc}</p>`;
+  const titleHiddenClass = S.layout_hide_title ? ' title-hidden' : '';
+  const subtitleHiddenClass = S.layout_hide_subtitle ? ' title-hidden' : '';
+  const horizontalTitleHtml = `<h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3 ${titleColorClass}${titleHiddenClass}" ${titleStyle}>${safeSiteName}</h1>`;
+  const horizontalSubtitleHtml = `<p class="${subTextColorClass} opacity-90 text-sm md:text-base${subtitleHiddenClass}" ${subtitleStyle}>${safeSiteDesc}</p>`;
   // S.home_category_position 已由 parseSettings 归一化过（含 above_description → top 的遗留映射，
   // 以及缺失值按 layout_menu_layout 回填），这里直接使用，不再维护第二份同样的规则。
   const categoryPosition = S.home_category_position;
@@ -440,6 +442,7 @@ export async function onRequest(context) {
     .search-input-target:focus { border-bottom-color: #0b1220 !important; box-shadow: none !important; }
     .search-input-target::placeholder { color: rgba(17,24,39,0.72) !important; }
     .home-search-icon { color: #0b1220 !important; }
+    .title-hidden { visibility: hidden !important; }
     @supports (-webkit-touch-callout: none) { #fixed-background { height: -webkit-fill-available; } }
   </style>`;
 
