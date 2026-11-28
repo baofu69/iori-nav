@@ -78,7 +78,7 @@
       switch (engine) {
         case 'google': placeholder = 'Google 搜索...'; break;
         case 'baidu': placeholder = '百度搜索...'; break;
-        case 'github': placeholder = 'Github 搜索...'; break;
+        case 'duckduckgo': placeholder = 'DuckDuckGo 搜索...'; break;
       }
 
       searchInputs.forEach(input => {
@@ -124,8 +124,10 @@
 
     if (engineOptions.length > 0) {
       currentSearchEngine = localStorage.getItem('search_engine') || 'local';
-      if (currentSearchEngine === 'bing') {
-        currentSearchEngine = 'github';
+      // 引擎可能已被移除（如 github），降级回站内搜索，避免点了搜索框回车没反应
+      const availableEngines = Array.from(engineOptions).map(opt => opt.dataset.engine);
+      if (!availableEngines.includes(currentSearchEngine)) {
+        currentSearchEngine = 'local';
         localStorage.setItem('search_engine', currentSearchEngine);
       }
       updateSearchEngineUI(currentSearchEngine);
@@ -167,7 +169,7 @@
             switch (currentSearchEngine) {
               case 'google': url = `https://www.google.com/search?q=${encodeURIComponent(query)}`; break;
               case 'baidu': url = `https://www.baidu.com/s?wd=${encodeURIComponent(query)}`; break;
-              case 'github': url = `https://github.com/search?q=${encodeURIComponent(query)}`; break;
+              case 'duckduckgo': url = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`; break;
             }
             if (url) window.open(url, '_blank');
           }
