@@ -443,6 +443,7 @@ export async function onRequest(context) {
     .search-input-target::placeholder { color: rgba(17,24,39,0.72) !important; }
     .home-search-icon { color: #0b1220 !important; }
     .title-hidden { visibility: hidden !important; }
+    .home-title-block:has(.title-hidden) { max-height: 24px; overflow: hidden; margin-bottom: 0.5rem !important; }
     @supports (-webkit-touch-callout: none) { #fixed-background { height: -webkit-fill-available; } }
   </style>`;
 
