@@ -436,6 +436,8 @@ export async function onRequest(context) {
     body { background-color: transparent !important; }
     #fixed-background { transition: background-color 0.3s ease, filter 0.3s ease; }
     @media (min-width: 768px) { #fixed-background img { object-position: center 30%; } }
+    .search-input-target { background: rgba(255,255,255,0.22) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .search-input-target:focus { background: rgba(255,255,255,0.34) !important; }
     @supports (-webkit-touch-callout: none) { #fixed-background { height: -webkit-fill-available; } }
   </style>`;
 
