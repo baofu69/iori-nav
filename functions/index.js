@@ -436,8 +436,10 @@ export async function onRequest(context) {
     body { background-color: transparent !important; }
     #fixed-background { transition: background-color 0.3s ease, filter 0.3s ease; }
     @media (min-width: 768px) { #fixed-background img { object-position: center 30%; } }
-    .search-input-target { background: rgba(255,255,255,0.22) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .search-input-target:focus { background: rgba(255,255,255,0.34) !important; }
+    .search-input-target { background: transparent !important; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none !important; border: none !important; border-bottom: 2px solid rgba(17,24,39,0.45) !important; border-radius: 0 !important; color: #0b1220 !important; text-shadow: 0 1px 2px rgba(255,255,255,0.95), 0 0 10px rgba(255,255,255,0.8); }
+    .search-input-target:focus { border-bottom-color: #0b1220 !important; box-shadow: none !important; }
+    .search-input-target::placeholder { color: rgba(17,24,39,0.72) !important; }
+    .home-search-icon { color: #0b1220 !important; }
     @supports (-webkit-touch-callout: none) { #fixed-background { height: -webkit-fill-available; } }
   </style>`;
 
